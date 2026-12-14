@@ -1,210 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by Kris Wood: web apps built with React, Vue, Python, Flask and AWS.">
+    <title>Projects | kriswood.dev</title>
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script src="index.js"></script>
-    <script src="https://kit.fontawesome.com/2c80a5968b.js" crossorigin="anonymous"></script>
-    <title>kriswood.dev</title>
+    <script src="theme.js?v=14"></script>
+    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="eggs.css?v=14">
+    <script src="index.js?v=14" defer></script>
+    <script src="eggs.js?v=14" defer></script>
+    <script src="https://kit.fontawesome.com/2c80a5968b.js" crossorigin="anonymous" defer></script>
   </head>
   <body>
     <div class="too-small">
-      <i style="color: #bf6952; font-size: larger;" class="fa-solid fa-poo"></i>
+      <i class="fa-solid fa-poo" aria-hidden="true"></i>
     </div>
-    <div class="navbar projects">
+    <nav class="navbar projects">
       <span class="nav-logo">
         <a href="/">kriswood.dev</a>
       </span>
       <span class="nav-pages">
-        <a href="cv.html">cv</a>
-        <a style="background-color: white; color: black" href="projects.html">projects</a>
+        <a href="cv.html">CV</a>
+        <a href="projects.html" aria-current="page">Projects</a>
       </span>
       <span class="nav-comms">
-        <a href="https://www.linkedin.com/in/krisjwood/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/krisjwood" target="_blank"><i class="fa-brands fa-github-square"></i></a>  
-        <a href="mailto: kriswd0@gmail.com"><i class="fa fa-envelope"></i></a>
+        <a href="#" id="theme-toggle" aria-label="Switch to dark mode"><i class="fa-solid fa-moon"></i></a>
+        <a href="https://www.linkedin.com/in/krisjwood/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/krisjwood" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github-square"></i></a>
+        <a href="mailto:kriswd0@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
       </span>
-    </div>
-    <div class="page projects">
+    </nav>
+    <main class="page projects">
       <div class="container">
-        <div class="card">
+        <article class="card">
           <h3>Secret project - coming soon!</h3>
           <div class="card-body">
-            <img class="image-responsive desktop" src="./images/question-mark.png" alt="A question mark" />
+            <img class="image-responsive" src="./images/question-mark.png" alt="A question mark" loading="lazy">
             <div class="card-content">
               <p>Cloud based service that offers customers a place to store private and sensitive files for a very specific purpose. Built with React, Typescript and AWS Services.</p>
             </div>
           </div>
-        </div>
-        <div class="card">
+        </article>
+
+        <article class="card">
           <h3>MedTech Dashboard</h3>
           <div class="card-body">
             <div class="desktop">
-              <div>
-                <iframe width="460" height="260" src="https://www.youtube.com/embed/uqTjkKj0mFY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-              </div>
+              <iframe width="460" height="260" src="https://www.youtube.com/embed/uqTjkKj0mFY" title="MedTech Dashboard demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <div class="card-content">
               <p>Consuming data generated from a medical device, this web app built in Python and Flask aggregates data into meaningful insights.</p>
-              <span class="card-btn-wrapper">
+              <div class="card-btn-wrapper">
                 <div class="card-btns">
-                    <a target="_blank" href="https://github.com/krisjwood/type-1-diabetes-dashboard"><button><i class="fa-solid fa-code"></i>code</button></a>
+                  <a target="_blank" rel="noopener" href="https://github.com/krisjwood/type-1-diabetes-dashboard"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
                 </div>
                 <div class="card-btns mobile">
-                    <a target="_blank" href="https://www.youtube.com/watch?v=uqTjkKj0mFY"><button><i class="fa-brands fa-youtube"></i>demo</button></a>
+                  <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=uqTjkKj0mFY"><button type="button"><i class="fa-brands fa-youtube" aria-hidden="true"></i>demo</button></a>
                 </div>
-              </span>
-
+              </div>
             </div>
           </div>
-        </div>
-        <div class="card">
+        </article>
+
+        <article class="card">
           <h3>Driver's Mate - carrier web app</h3>
           <div class="card-body">
-            <img class="image-responsive desktop" src="./images/drivers-mate-nl-logo.png" alt="drivers mate screenshot" />
+            <img class="image-responsive" src="./images/drivers-mate-nl-logo.png" alt="Driver's Mate screenshot" loading="lazy">
             <div class="card-content">
               <p>Proof of concept VueJS web app built in 24 hours. App allows a delivery driver to see all their jobs. Connects to a dummy API for driver and job data.</p>
-              <span class="card-btn-wrapper">
+              <div class="card-btn-wrapper">
                 <div class="card-btns">
-                    <a target="_blank" href="https://github.com/krisjwood/drivers-mate-vue"><button><i class="fa-solid fa-code"></i>code</button></a>
+                  <a target="_blank" rel="noopener" href="https://github.com/krisjwood/drivers-mate-vue"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
                 </div>
                 <div class="card-btns">
-                  <a target="_blank" href="https://www.youtube.com/shorts/3mVVIVru9m8"><button><i class="fa-brands fa-youtube"></i>demo</button></a>
+                  <a target="_blank" rel="noopener" href="https://www.youtube.com/shorts/3mVVIVru9m8"><button type="button"><i class="fa-brands fa-youtube" aria-hidden="true"></i>demo</button></a>
                 </div>
-              </span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="card">
+        </article>
+
+        <article class="card">
           <h3>getFood - reduce food waste</h3>
           <div class="card-body">
-            <img class="image-responsive desktop" src="./images/getFood-screenshot.png" alt="get food screenshot" />
+            <img class="image-responsive" src="./images/getFood-screenshot.png" alt="getFood screenshot" loading="lazy">
             <div class="card-content">
-              <p>Final team project at DEV academy (full stack bootcamp). As it was my idea I assumed the Product Owner role as well as backend lead. This project was delivered in 5 days and we presented at graudation.</p>
-              <span class="card-btn-wrapper">
+              <p>Final team project at DEV academy (full stack bootcamp). As it was my idea I assumed the Product Owner role as well as backend lead. This project was delivered in 5 days and we presented at graduation.</p>
+              <div class="card-btn-wrapper">
                 <div class="card-btns">
-                  <a target="_blank" href="https://github.com/krisjwood/getFood-"><button><i class="fa-solid fa-code"></i>code</button></a>
+                  <a target="_blank" rel="noopener" href="https://github.com/krisjwood/getFood-"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
                 </div>
-              </span>
+              </div>
+            </div>
           </div>
-        </div>
-        </div>
-        <div class="card">
+        </article>
+
+        <article class="card">
           <h3>React Notes App</h3>
           <div class="card-body">
-            <img class="image-responsive desktop" src="./images/my-notes-app-screenshot.jpg" alt="my notes app screenshot">
+            <img class="image-responsive" src="./images/my-notes-app-screenshot.jpg" alt="React Notes App screenshot" loading="lazy">
             <div class="card-content">
-              <p>Simple note keeping app to get familair with using React. Data is stored in local storage.</p>
-              <span class="card-btn-wrapper">
+              <p>Simple note keeping app to get familiar with using React. Data is stored in local storage.</p>
+              <div class="card-btn-wrapper">
                 <div class="card-btns">
-                  <a target="_blank" href="https://github.com/krisjwood/react-notes-app"><button><i class="fa-solid fa-code"></i>code</button></a>
+                  <a target="_blank" rel="noopener" href="https://github.com/krisjwood/react-notes-app"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
                 </div>
-              </span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="card">
+        </article>
+
+        <article class="card">
           <h3>AWS Shopping List</h3>
           <div class="card-body">
-            <img class="image-responsive desktop" src="./images/shopping-app.jpg" alt="shopping list app screenshot">
+            <img class="image-responsive" src="./images/shopping-app.jpg" alt="AWS Shopping List app screenshot" loading="lazy">
             <div class="card-content">
-              <p class="card-text">Simple AWS shop app. Hosted in a S3 bucket and data stored in a RDS database. API Gateway and Lambda creating the connection.</p>
-              <span class="card-btn-wrapper">
+              <p>Simple AWS shop app. Hosted in a S3 bucket and data stored in a RDS database. API Gateway and Lambda creating the connection.</p>
+              <div class="card-btn-wrapper">
                 <div class="card-btns">
-                    <a target="_blank" href="https://github.com/krisjwood/aws-shopping-list"><button><i class="fa-solid fa-code"></i>code</button></a>
+                  <a target="_blank" rel="noopener" href="https://github.com/krisjwood/aws-shopping-list"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
                 </div>
-              </span>
               </div>
-            </div>
-        </div>
-        <div class="card">
-          <h3>Python TicTacToe</h3>
-          <div class="card-body">
-            <span class="desktop">
-              <iframe frameborder="0" width="400px" height="300px" src="https://replit.com/@Cainekjayw/Tic-Tac-Toe?v=1&embed=true&lite=true"></iframe>
-            </span>
-            <div class="card-content">
-              <p class="card-text">Learning the basics of Python in the terminal.</p>
-              <span class="card-btn-wrapper">
-                <div class="card-btns">
-                    <a target="_blank" href="https://github.com/krisjwood/tic-tac-toe"><button><i class="fa-solid fa-code"></i>code</button></a>
-                </div>
-                <div class="card-btns mobile">
-                    <a target="_blank" href="https://replit.com/@Cainekjayw/Tic-Tac-Toe"><button><i class="fa-solid fa-play"></i>demo</button></a>
-                </div>
-              </span>
             </div>
           </div>
-        </div>
-        <div class="card">
-            <h3>Python Rock Paper Scissors</h3>
-            <div class="card-body">
-              <span class="desktop">
-                  <iframe frameborder="0" width="400px" height="300px" src="https://replit.com/@Cainekjayw/Rock-Paper-Scissors?v=1&embed=true&lite=true"></iframe>
-              </span>
-              <div class="card-content">
-                <p class="card-text">Learning the basics of Python in the terminal.</p>
-                <span class="card-btn-wrapper">
-                  <div class="card-btns">
-                      <a target="_blank" href="https://github.com/krisjwood/rock_paper_scissors"><button><i class="fa-solid fa-code"></i>code</button></a>
-                  </div>
-                  <div class="card-btns mobile">
-                      <a target="_blank" href="https://replit.com/@Cainekjayw/Rock-Paper-Scissors"><button><i class="fa-solid fa-play"></i>demo</button></a>
-                  </div>
-                </span>
+        </article>
+
+        <article class="card">
+          <h3>Python TicTacToe</h3>
+          <div class="card-body">
+            <div class="desktop">
+              <iframe width="400" height="300" src="https://replit.com/@Cainekjayw/Tic-Tac-Toe?v=1&amp;embed=true&amp;lite=true" title="Python TicTacToe on Replit" loading="lazy"></iframe>
+            </div>
+            <div class="card-content">
+              <p>Learning the basics of Python in the terminal.</p>
+              <div class="card-btn-wrapper">
+                <div class="card-btns">
+                  <a target="_blank" rel="noopener" href="https://github.com/krisjwood/tic-tac-toe"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
+                </div>
+                <div class="card-btns mobile">
+                  <a target="_blank" rel="noopener" href="https://replit.com/@Cainekjayw/Tic-Tac-Toe"><button type="button"><i class="fa-solid fa-play" aria-hidden="true"></i>demo</button></a>
+                </div>
               </div>
             </div>
-        </div>
-    </div>
-  </div>
-  <div class="footer-wrapper">
-    <span>Made with <i onclick="love()" class="fa-solid fa-heart"></i> and some vanilla HTML, CSS & JS.</span>
-  </div>
-  <div id="snackbar"><i class="fa-solid fa-heart"></i> you too x</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Python Rock Paper Scissors</h3>
+          <div class="card-body">
+            <div class="desktop">
+              <iframe width="400" height="300" src="https://replit.com/@Cainekjayw/Rock-Paper-Scissors?v=1&amp;embed=true&amp;lite=true" title="Python Rock Paper Scissors on Replit" loading="lazy"></iframe>
+            </div>
+            <div class="card-content">
+              <p>Learning the basics of Python in the terminal.</p>
+              <div class="card-btn-wrapper">
+                <div class="card-btns">
+                  <a target="_blank" rel="noopener" href="https://github.com/krisjwood/rock_paper_scissors"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
+                </div>
+                <div class="card-btns mobile">
+                  <a target="_blank" rel="noopener" href="https://replit.com/@Cainekjayw/Rock-Paper-Scissors"><button type="button"><i class="fa-solid fa-play" aria-hidden="true"></i>demo</button></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="footer-wrapper">
+      <span>Made with <i class="fa-solid fa-heart" data-love></i> and some vanilla HTML, CSS &amp; JS.</span>
+    </footer>
+    <div id="snackbar" role="status"><i class="fa-solid fa-heart"></i> you too x</div>
   </body>
 </html>
-<style>
-  .card {
-    padding: 15px;
-    background-color: white;
-    box-shadow: 5px 5px 20px black;
-    transition: 0.3s;
-    border-radius: 5px;
-    margin-bottom: 30px;
-  }
-
-  .card:hover {
-    box-shadow: 5px 5px 8px black;
-  }
-
-  /* RESPONSIVE */
-@media only screen and (max-width: 800px) {
-
-    .page {
-    display: flex;
-    justify-content: center;
-    }
-
-    .container {
-    margin: 30vh 10vw 5vh 10vw;
-    display: block;
-    }
-
-    .card-btns {
-  padding-bottom: 5px;
-
-}
-
-@media only screen and (max-width: 350px) {
-  .card-btn-wrapper {
-      flex-direction: column;
-    }
-}
-
-}
-</style>

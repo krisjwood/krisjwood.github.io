@@ -1,119 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kris Wood - full-stack software engineer. A simple dev portfolio built with vanilla HTML, CSS & JS.">
+    <title>kriswood.dev</title>
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script src="index.js"></script>
-    <script src="https://kit.fontawesome.com/2c80a5968b.js" crossorigin="anonymous"></script>
-    <title>kriswood.dev</title>
+    <script src="theme.js?v=14"></script>
+    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="eggs.css?v=14">
+    <script src="index.js?v=14" defer></script>
+    <script src="eggs.js?v=14" defer></script>
+    <script src="https://kit.fontawesome.com/2c80a5968b.js" crossorigin="anonymous" defer></script>
   </head>
   <body>
     <div class="too-small">
-        <i style="color: #bf6952; font-size: larger;" class="fa-solid fa-poo"></i>
+      <i class="fa-solid fa-poo" aria-hidden="true"></i>
     </div>
-    <a onclick="setBackgroundColor()"><i class="fa-solid fa-palette palette"></i></a>
-    <div class="navbar">
+    <a href="#" id="palette-btn" aria-label="Randomise background colours"><i class="fa-solid fa-palette palette"></i></a>
+    <a href="#" id="palette-reset" aria-label="Reset background colours" hidden><i class="fa-solid fa-rotate-left palette"></i></a>
+    <nav class="navbar">
       <span class="nav-logo">
         <a href="/">kriswood.dev</a>
       </span>
       <span class="nav-pages">
-        <a href="cv.html">cv</a>
-        <a href="projects.html">projects</a>
+        <a href="cv.html">CV</a>
+        <a href="projects.html">Projects</a>
       </span>
       <span class="nav-comms">
-        <a href="https://www.linkedin.com/in/krisjwood/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/krisjwood" target="_blank"><i class="fa-brands fa-github-square"></i></a>  
-        <a href="mailto: kriswd0@gmail.com"><i class="fa fa-envelope"></i></a>
+        <a href="#" id="theme-toggle" aria-label="Switch to dark mode"><i class="fa-solid fa-moon"></i></a>
+        <a href="https://www.linkedin.com/in/krisjwood/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/krisjwood" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github-square"></i></a>
+        <a href="mailto:kriswd0@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
       </span>
-    </div>
-    <div class="section" style="background-color: rgb(31, 151, 208);">
-      <div class="container">
-        <h2>Hello world, I'm a full-stack software engineer.</h2>
-        <p>This is my simple dev portfolio, made with <i class="fa-solid fa-heart heart"></i> and some vanilla HTML, CSS & JS.</p>
-        <p>Scroll for some fascinating facts about me...</p>
-        <br>
-      </div>
-    </div>
-    <div class="section" style="background-color: rgb(243, 247, 54);">
-      <div class="container">
-        <h2>I've built and sold a business, raised millions for charity and trained as an artisan baker.</h2>
-      </div>
-    </div>
-    <div class="section" style="background-color: rgb(216, 160, 92);">
-      <div class="container">
-        <h2>If you offer me ice cream, I'll only accept chocolate.</h2>
-        <p>Specifically, <a target="_blank" href="http://www.drfeelgood.co.nz/">Dr Feelgood Chocoholic, Cacao & Cream</a></p>
-      </div>
-    </div>
-    <div class="section" style="background-color: rgb(131, 75, 223);">
-      <div class="container">
-        <h2>I summited Mount Kilimanjaro in 2014 and our team raised over NZD$220k for charity. 
-          </h2>
-          <p>
-          <a class="bitcoin-link" target="_blank" onclick="openBitcoinModal()">What's that in &#x20BF;itcoin?</a>
-          </p>
-      </div>
-    </div>
-    <div class="section" style="background-color: rgb(173, 69, 88);">
-      <div class="container">
-        <h2>I am a certifed AWS Solutions Architect Associate and Cloud Practitioner.</h2>
-        <div class="centre-container">
-          <a href="https://www.credly.com/badges/0c7c8209-4385-45e5-9452-e47bd02c1082/public_url">
-            <img class="aws-badge" src="./images/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect Associate Badge">
-          </a>
-          <a href="https://www.credly.com/badges/bfaa70b0-054b-4892-8d19-ff70ba2237ba/public_url">
-            <img class="aws-badge" src="./images/aws-certified-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner Badge">
-          </a>
+    </nav>
+    <main>
+      <section class="section" style="--bg: #1f97d0;">
+        <div class="container">
+          <h2>Hello world, I'm a <span class="nowrap">full-stack</span> software engineer.</h2>
+          <p>This is my simple dev portfolio, made with <i class="fa-solid fa-heart heart"></i> and some vanilla HTML, CSS &amp; JS.</p>
+          <p>Scroll for some fascinating facts about me...</p>
         </div>
-      </div>
-    </div>
-    <div class="section" style="background-color: rgb(67, 162, 35);">
-      <div class="container">
-        <h2>My favourite thing is making pancakes with the kids on the weekend.</h2>
-        <p>I wish I was <a href="https://www.youtube.com/watch?v=o1xMzpiUpfo">this good</a> though</p>
-      </div>
-    </div>
-    <div class="section" style="background-color: rgb(191, 115, 166);">
-      <div class="container">
-        <h2>Ask me about the time I fist-bumped Spiderman on New Year's Eve...</h2>
-        <p>It was magical</p>
-      </div>
-    </div>
-    <div class="section" style="background-color: rgb(221, 242, 131);">
-      <div class="container">
-        <h2>Making bread is my meditation. Blows my mind how 3 ingredients make such awesomeness.</h2>
-        <h1><i class="fa-solid fa-bread-slice"></i></h1>
-      </div>
-    </div>
-    <div class="footer-wrapper">
-      <span>Made with <i class="fa-solid fa-heart heart"></i> and some vanilla HTML, CSS & JS.</span>
-    </div>
-    <div id="snackbar"><i onclick="love()" class="fa-solid fa-heart"></i> you too x</div>
-    <div id="myModal" class="modal">
+      </section>
+      <section class="section" style="--bg: #f3f736;">
+        <div class="container">
+          <h2>I've built and sold a business, raised millions for charity and trained as an artisan baker.</h2>
+        </div>
+      </section>
+      <section class="section" style="--bg: #d8a05c;">
+        <div class="container">
+          <h2>If you offer me ice cream, I'll only accept chocolate.</h2>
+          <p>Specifically, <a target="_blank" rel="noopener" href="http://www.drfeelgood.co.nz/">Dr Feelgood Chocoholic, Cacao &amp; Cream</a></p>
+        </div>
+      </section>
+      <section class="section" style="--bg: #834bdf;">
+        <div class="container">
+          <h2>I summited Mount Kilimanjaro in 2014 and our team raised over NZD$220k for charity.</h2>
+          <p>
+            <a href="#" id="bitcoin-link" class="bitcoin-link">What's that in other currencies?</a>
+          </p>
+        </div>
+      </section>
+      <section class="section" style="--bg: #ad4558;">
+        <div class="container">
+          <h2>I am a certified AWS Solutions Architect Associate and Cloud Practitioner.</h2>
+          <div class="centre-container">
+            <a href="https://www.credly.com/badges/0c7c8209-4385-45e5-9452-e47bd02c1082/public_url" target="_blank" rel="noopener">
+              <img class="aws-badge" src="./images/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect Associate Badge">
+            </a>
+            <a href="https://www.credly.com/badges/bfaa70b0-054b-4892-8d19-ff70ba2237ba/public_url" target="_blank" rel="noopener">
+              <img class="aws-badge" src="./images/aws-certified-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner Badge">
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="section" style="--bg: #43a223;">
+        <div class="container">
+          <h2 data-egg="flip">My favourite thing is making pancakes with the kids on the weekend.</h2>
+          <p>I wish I was <a href="https://www.youtube.com/watch?v=o1xMzpiUpfo" target="_blank" rel="noopener">this good</a> though</p>
+        </div>
+      </section>
+      <section class="section" style="--bg: #bf73a6;">
+        <div class="container">
+          <h2 data-egg="thwip">Ask me about the time I fist-bumped Spiderman on New Year's Eve...</h2>
+          <p>It was magical</p>
+        </div>
+      </section>
+      <section class="section" style="--bg: #2bb5a0;">
+        <div class="container">
+          <h2>When I'm not coding, you'll find me in the garden.</h2>
+          <ul class="chips">
+            <li>🍎 Fruit trees</li>
+            <li>🥕 Veggie garden</li>
+            <li>💧 Automated irrigation</li>
+            <li>🌿 Landscaping</li>
+            <li>🌱 Native plants &amp; trees</li>
+          </ul>
+          <p>Turns out I love building systems in the dirt too. Automated irrigation is just a cron job for water.</p>
+        </div>
+      </section>
+      <section class="section" data-egg="proof" style="--bg: #ddf283;">
+        <div class="container">
+          <h2>Making bread is my meditation. Blows my mind how 3 ingredients make such awesomeness.</h2>
+          <h1><i class="fa-solid fa-bread-slice" aria-hidden="true"></i></h1>
+        </div>
+      </section>
+    </main>
+    <footer class="footer-wrapper">
+      <span>Made with <i class="fa-solid fa-heart" data-love></i> and some vanilla HTML, CSS &amp; JS.</span>
+    </footer>
+    <div id="snackbar" role="status"><i class="fa-solid fa-heart"></i> you too x</div>
+    <div id="myModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalFX">
       <div class="modal-content">
-        <div class="close" onclick="closeBitcoinModal()">&times;</div>
+        <div class="close" id="modal-close" aria-label="Close (Esc)">&times;</div>
         <div class="modal-body">
+          <select id="currency-select" class="currency-select" aria-label="Currency">
+            <option value="usd">US dollars (US$)</option>
+            <option value="gbp">British pounds (£)</option>
+            <option value="nzd">NZ dollars (NZ$)</option>
+            <option value="btc">Bitcoin (₿)</option>
+            <option value="eth">Ether (Ξ)</option>
+          </select>
           <h1 id="modalFX"></h1>
           <p id="modalFXtime"></p>
-          <p style="font-size: smaller;">coinapi.io API</p>
+          <p class="small-print">CoinGecko API</p>
         </div>
       </div>
     </div>
   </body>
 </html>
-
-<script>
-getBitcoinPrice();
-
-window.onclick = function(event) {
-  if (event.target == document.getElementById("myModal")) {
-    document.getElementById("myModal").style.display = "none";
-  }
-}
-</script>
-

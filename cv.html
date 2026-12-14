@@ -1,54 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download Kris Wood's CV.">
+    <title>CV | kriswood.dev</title>
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script src="index.js"></script>
-    <script src="https://kit.fontawesome.com/2c80a5968b.js" crossorigin="anonymous"></script>
-    <title>kriswood.dev</title>
+    <script src="theme.js?v=14"></script>
+    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="eggs.css?v=14">
+    <script src="index.js?v=14" defer></script>
+    <script src="eggs.js?v=14" defer></script>
+    <script src="https://kit.fontawesome.com/2c80a5968b.js" crossorigin="anonymous" defer></script>
   </head>
   <body>
     <div class="too-small">
-      <i style="color: #bf6952; font-size: larger;" class="fa-solid fa-poo"></i>
+      <i class="fa-solid fa-poo" aria-hidden="true"></i>
     </div>
-    <div class="navbar cv">
+    <nav class="navbar cv">
       <span class="nav-logo">
         <a href="/">kriswood.dev</a>
       </span>
       <span class="nav-pages">
-        <a style="background-color: white; color: black;" href="cv.html">cv</a>
-        <a href="projects.html">projects</a>
+        <a href="cv.html" aria-current="page">CV</a>
+        <a href="projects.html">Projects</a>
       </span>
       <span class="nav-comms">
-        <a href="https://www.linkedin.com/in/krisjwood/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/krisjwood" target="_blank"><i class="fa-brands fa-github-square"></i></a>  
-        <a href="mailto: kriswd0@gmail.com"><i class="fa fa-envelope"></i></a>
+        <a href="#" id="theme-toggle" aria-label="Switch to dark mode"><i class="fa-solid fa-moon"></i></a>
+        <a href="https://www.linkedin.com/in/krisjwood/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/krisjwood" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github-square"></i></a>
+        <a href="mailto:kriswd0@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
       </span>
-    </div>
-    <div class="page cv">
+    </nav>
+    <main class="page cv">
       <div class="container">
-        <!-- <h1>career</h1> -->
-        <!-- <h2>Some of the things I've done with my coding superpowers.</h2> -->
-        <p style="text-align: center;">click to copy command</p>
-      <code id="wget-snippet" onclick="copy()" style="line-height: 200%; display: flex; justify-content: center;"><span class="wget">wget</span>github.io/kris_wood_cv.pdf</code>
-        <p style="text-align: center;">or click to download</p>
-        <a style="display: flex; justify-content: center; text-decoration: none;" href="https://www.kriswood.dev/kris_wood_cv.pdf"><button><i class="fa-solid fa-cloud-arrow-down"></i> Download CV</button></a>
-      
-    </div>
-  </div>
-</div>
-<div class="footer-wrapper">
-  <span>
-    <span> Made with </span>
-    <i onclick="love()" class="fa-solid fa-heart"></i> 
-    <span>and some vanilla HTML, CSS & JS.</span>
-  </span>
-</div>
-<div id="snackbar"><i class="fa-solid fa-heart"></i> you too x</div>
-</body>
+        <p>click to copy command</p>
+        <code id="wget-snippet" class="wget-snippet" role="button" tabindex="0"><span class="wget">wget</span>krisjwood.github.io/kris_wood_cv.pdf</code>
+        <p>or click to download</p>
+        <a class="cv-download" href="kris_wood_cv.pdf" download><button type="button"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> Download CV</button></a>
+      </div>
+    </main>
+    <footer class="footer-wrapper">
+      <span>Made with <i class="fa-solid fa-heart" data-love></i> and some vanilla HTML, CSS &amp; JS.</span>
+    </footer>
+    <div id="snackbar" role="status"><i class="fa-solid fa-heart"></i> you too x</div>
+  </body>
 </html>
