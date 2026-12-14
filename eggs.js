@@ -58,6 +58,27 @@
 
   const found = loadFound();
 
+  /* First-visit intro: a small, non-blocking hint card (shown once per browser). */
+  const INTRO_KEY = "kriswood.eggsIntroSeen";
+  const INTRO_DELAY_MS = 3500;
+  const INTRO_VISIBLE_MS = 15000;
+
+  function introSeen() {
+    try {
+      return localStorage.getItem(INTRO_KEY) === "1";
+    } catch {
+      return true; // storage unavailable: never nag
+    }
+  }
+
+  function markIntroSeen() {
+    try {
+      localStorage.setItem(INTRO_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  }
+
   /* ---------- Helpers ---------- */
 
   function el(tag, props = {}, ...children) {
@@ -115,6 +136,57 @@
   );
   const toastEl = el("div", { id: "egg-toast", role: "status" });
 
+  const introEl = el(
+    "div",
+    { id: "egg-intro", role: "status", hidden: true },
+    el("button", { type: "button", className: "egg-intro-close", ariaLabel: "Dismiss", textContent: "✕", onclick: () => hideIntro() }),
+    el("strong", { textContent: "🥚 Psst... easter eggs!" }),
+    el("p", { textContent: `There are ${TOTAL} hidden on this site. Think you can find them all? Hints live behind the egg badge.` }),
+    el(
+      "div",
+      { className: "egg-intro-actions" },
+      el("button", {
+        type: "button",
+        className: "egg-intro-primary",
+        textContent: "Show hints",
+        onclick: () => {
+          panel.hidden = false;
+          hideIntro();
+        },
+      }),
+      el("button", { type: "button", textContent: "Got it", onclick: () => hideIntro() })
+    )
+  );
+
+  let introTimer;
+
+  function showIntro() {
+    if (introSeen() || found.size > 0 || !panel.hidden || !terminal.hidden) return;
+    markIntroSeen(); // counts as seen as soon as it appears, so it never repeats page after page
+    introEl.hidden = false;
+    startIntroTimer(INTRO_VISIBLE_MS);
+  }
+
+  function startIntroTimer(ms) {
+    clearTimeout(introTimer);
+    introTimer = setTimeout(hideIntro, ms);
+  }
+
+  function hideIntro() {
+    clearTimeout(introTimer);
+    if (introEl.hidden || introEl.classList.contains("leaving")) return;
+    introEl.classList.add("leaving");
+    setTimeout(() => {
+      introEl.hidden = true;
+      introEl.classList.remove("leaving");
+    }, 300);
+  }
+
+  // Pause the auto-dismiss while the visitor is reading / hovering it.
+  introEl.addEventListener("mouseenter", () => clearTimeout(introTimer));
+  introEl.addEventListener("mouseleave", () => startIntroTimer(4000));
+  introEl.addEventListener("focusin", () => clearTimeout(introTimer));
+
   function render() {
     counterEl.textContent = ` ${found.size}/${TOTAL}`;
     badge.classList.toggle("complete", found.size === TOTAL);
@@ -131,6 +203,7 @@
 
   badge.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
+    hideIntro();
   });
 
   function find(id) {
@@ -138,6 +211,7 @@
     found.add(id);
     saveFound();
     render();
+    hideIntro();
     if (found.size === TOTAL) {
       toast("🏆 All eggs found! You absolute legend.");
       rain(["🥚", "🐣", "🏆", "🎉", "🍞", "🍫", "🥞"], 80);
@@ -205,6 +279,7 @@
 
   function openTerminal() {
     terminal.hidden = false;
+    hideIntro();
     if (!termOutput.hasChildNodes()) print("Welcome. Type 'help' to get started.");
     find("terminal");
     // Defer so the key that opened the terminal isn't typed into the input.
@@ -228,6 +303,7 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      hideIntro();
       closeTerminal();
       panel.hidden = true;
       return;
@@ -330,7 +406,7 @@
   /* ---------- Init ---------- */
 
   document.addEventListener("DOMContentLoaded", () => {
-    document.body.append(badge, panel, toastEl, terminal);
+    document.body.append(badge, panel, toastEl, introEl, terminal);
     render();
 
     document.querySelectorAll("[data-love]").forEach((heart) => heart.addEventListener("click", onHeartClick));
@@ -338,5 +414,7 @@
     document.querySelectorAll('[data-egg="flip"]').forEach(setupFlip);
     document.querySelectorAll('[data-egg="proof"]').forEach(setupProof);
     setupConsole();
+
+    if (!introSeen() && found.size === 0) setTimeout(showIntro, INTRO_DELAY_MS);
   });
 })();

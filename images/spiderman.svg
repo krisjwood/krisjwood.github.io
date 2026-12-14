@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 245" role="img" aria-label="A masked web-slinger hanging from a thread">
+  <defs>
+    <clipPath id="mask"><ellipse cx="100" cy="150" rx="68" ry="85"/></clipPath>
+  </defs>
+  <!-- web thread -->
+  <path d="M100 0V66" stroke="#f3f1ff" stroke-width="3" stroke-linecap="round"/>
+  <!-- mask -->
+  <ellipse cx="100" cy="150" rx="68" ry="85" fill="#e23636"/>
+  <g clip-path="url(#mask)" fill="none" stroke="#7a1020" stroke-width="2" opacity="0.75">
+    <path d="M100 150V50M100 150V250M100 150H20M100 150H180M100 150L45 85M100 150L155 85M100 150L45 215M100 150L155 215"/>
+    <circle cx="100" cy="150" r="26"/>
+    <circle cx="100" cy="150" r="52"/>
+    <circle cx="100" cy="150" r="78"/>
+  </g>
+  <!-- eyes -->
+  <g fill="#fff" stroke="#14121f" stroke-width="4" stroke-linejoin="round">
+    <path d="M38 140C54 118 86 122 95 152C76 165 50 163 38 140Z"/>
+    <path d="M162 140C146 118 114 122 105 152C124 165 150 163 162 140Z"/>
+  </g>
+  <ellipse cx="100" cy="150" rx="68" ry="85" fill="none" stroke="#14121f" stroke-width="4"/>
+</svg>

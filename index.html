@@ -5,14 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Kris Wood - full-stack software engineer. A simple dev portfolio built with vanilla HTML, CSS & JS.">
     <title>kriswood.dev</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
-    <script src="theme.js?v=14"></script>
-    <link rel="stylesheet" href="style.css?v=14">
-    <link rel="stylesheet" href="eggs.css?v=14">
-    <script src="index.js?v=14" defer></script>
-    <script src="eggs.js?v=14" defer></script>
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="./favicon/favicon.ico?v=2">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon/favicon.svg?v=2">
+    <meta name="theme-color" content="#7c3aed">
+    <script src="theme.js?v=22"></script>
+    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="stylesheet" href="eggs.css?v=22">
+    <script src="index.js?v=22" defer></script>
+    <script src="eggs.js?v=22" defer></script>
     <script src="https://kit.fontawesome.com/2c80a5968b.js" crossorigin="anonymous" defer></script>
   </head>
   <body>
@@ -42,6 +45,33 @@
           <h2>Hello world, I'm a <span class="nowrap">full-stack</span> software engineer.</h2>
           <p>This is my simple dev portfolio, made with <i class="fa-solid fa-heart heart"></i> and some vanilla HTML, CSS &amp; JS.</p>
           <p>Scroll for some fascinating facts about me...</p>
+          <p class="tech-label">Tech I've worked with</p>
+          <ul class="tech" aria-label="Technologies I have worked with">
+            <li title="React"><img src="./images/tech/react.svg" alt="" width="36" height="36"><span>React</span></li>
+            <li title="TypeScript"><img src="./images/tech/typescript.svg" alt="" width="36" height="36"><span>TypeScript</span></li>
+            <li title="JavaScript"><img src="./images/tech/javascript.svg" alt="" width="36" height="36"><span>JavaScript</span></li>
+            <li title="Vue.js"><img src="./images/tech/vuejs.svg" alt="" width="36" height="36"><span>Vue.js</span></li>
+            <li title="HTML"><img src="./images/tech/html5.svg" alt="" width="36" height="36"><span>HTML</span></li>
+            <li title="CSS"><img src="./images/tech/css3.svg" alt="" width="36" height="36"><span>CSS</span></li>
+            <li title="Node.js"><img src="./images/tech/nodejs.svg" alt="" width="36" height="36"><span>Node.js</span></li>
+            <li title="Express"><img src="./images/tech/express.svg" alt="" width="36" height="36"><span>Express</span></li>
+            <li title="Python"><img src="./images/tech/python.svg" alt="" width="36" height="36"><span>Python</span></li>
+            <li title="Flask"><img src="./images/tech/flask.svg" alt="" width="36" height="36"><span>Flask</span></li>
+            <li title="C#"><img src="./images/tech/csharp.svg" alt="" width="36" height="36"><span>C#</span></li>
+            <li title=".NET"><img src="./images/tech/dotnet.svg" alt="" width="36" height="36"><span>.NET</span></li>
+            <li title="AWS"><img src="./images/tech/aws.svg" alt="" width="36" height="36"><span>AWS</span></li>
+            <li title="Azure"><img src="./images/tech/azure.svg" alt="" width="36" height="36"><span>Azure</span></li>
+            <li title="Terraform"><img src="./images/tech/terraform.svg" alt="" width="36" height="36"><span>Terraform</span></li>
+            <li title="Docker"><img src="./images/tech/docker.svg" alt="" width="36" height="36"><span>Docker</span></li>
+            <li title="Heroku"><img src="./images/tech/heroku.svg" alt="" width="36" height="36"><span>Heroku</span></li>
+            <li title="GitHub"><img src="./images/tech/github.svg" alt="" width="36" height="36"><span>GitHub</span></li>
+            <li title="PostgreSQL"><img src="./images/tech/postgresql.svg" alt="" width="36" height="36"><span>PostgreSQL</span></li>
+            <li title="MySQL"><img src="./images/tech/mysql.svg" alt="" width="36" height="36"><span>MySQL</span></li>
+            <li title="SQL Server"><img src="./images/tech/sqlserver.svg" alt="" width="36" height="36"><span>SQL Server</span></li>
+            <li title="SQLite"><img src="./images/tech/sqlite.svg" alt="" width="36" height="36"><span>SQLite</span></li>
+            <li title="DynamoDB"><img src="./images/tech/dynamodb.svg" alt="" width="36" height="36"><span>DynamoDB</span></li>
+            <li title="Jest"><img src="./images/tech/jest.svg" alt="" width="36" height="36"><span>Jest</span></li>
+          </ul>
         </div>
       </section>
       <section class="section" style="--bg: #f3f736;">
@@ -79,13 +109,17 @@
       <section class="section" style="--bg: #43a223;">
         <div class="container">
           <h2 data-egg="flip">My favourite thing is making pancakes with the kids on the weekend.</h2>
-          <p>I wish I was <a href="https://www.youtube.com/watch?v=o1xMzpiUpfo" target="_blank" rel="noopener">this good</a> though</p>
+          <p>I wish I was this good though...</p>
+          <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/o1xMzpiUpfo" title="Uncle Buck 1989 Birthday Pancake" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
         </div>
       </section>
       <section class="section" style="--bg: #bf73a6;">
         <div class="container">
           <h2 data-egg="thwip">Ask me about the time I fist-bumped Spiderman on New Year's Eve...</h2>
           <p>It was magical</p>
+          <img class="dangler" data-egg="thwip" src="./images/spiderman.svg" alt="Illustration of a masked web-slinger hanging from a thread" width="200" height="245" loading="lazy">
         </div>
       </section>
       <section class="section" style="--bg: #2bb5a0;">
@@ -99,6 +133,15 @@
             <li>🌱 Native plants &amp; trees</li>
           </ul>
           <p>Turns out I love building systems in the dirt too. Automated irrigation is just a cron job for water.</p>
+        </div>
+      </section>
+      <section class="section" style="--bg: #ef4444;">
+        <div class="container">
+          <h2>I support Middlesbrough FC. Up the Boro! 🔴</h2>
+          <p>A fond childhood memory: the 1997 Cup Final song.</p>
+          <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/UrKEqMY-8lA" title="Let's Dance - Middlesbrough FC Cup Final Song 1997" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
         </div>
       </section>
       <section class="section" data-egg="proof" style="--bg: #ddf283;">

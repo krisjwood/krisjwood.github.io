@@ -101,7 +101,7 @@ img {
   justify-content: space-between;
   gap: 0.25rem 1rem;
   padding: 0.6rem clamp(0.75rem, 3vw, 2rem);
-  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  background: var(--paper);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
@@ -293,12 +293,14 @@ main {
   min-height: 100svh;
   padding: calc(var(--nav-h) + 1rem) 1rem calc(var(--footer-h) + 1.5rem);
   overflow: hidden;
-  background: linear-gradient(135deg, var(--from), var(--to));
+  background-color: var(--bg);
+  background-image: linear-gradient(135deg, var(--from), var(--to));
   color: #14121f;
   scroll-snap-align: start;
 }
 
 [data-theme="dark"] .section {
+  background-color: #1f1b2e; /* fallback if color-mix() is unsupported */
   --from: color-mix(in srgb, var(--bg) 38%, black);
   --to: color-mix(in srgb, var(--bg) 16%, black);
   color: #f3f1ff;
@@ -405,6 +407,103 @@ main {
   background: rgb(255 255 255 / 0.12);
 }
 
+.video {
+  width: min(100%, 34rem);
+  margin: 1.5rem auto 0;
+}
+
+.video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+.dangler {
+  cursor: pointer;
+  display: block;
+  width: clamp(110px, 18vw, 170px);
+  height: auto;
+  margin: 0.5rem auto 0;
+  border-radius: 0;
+  transform-origin: 50% 0;
+  animation: swing 4s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
+}
+
+.section .container .tech-label {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.tech {
+  display: grid;
+  grid-template-columns: repeat(8, 4.75rem);
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.75rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.55rem 0.25rem 0.4rem;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: var(--shadow-sm);
+  color: #14121f;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.15s;
+}
+
+.tech li:hover {
+  transform: translateY(-3px);
+}
+
+.tech img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0;
+}
+
+/* Tablets and phones: 6 columns (4 even rows of 24 logos) that share the width */
+@media (max-width: 719px) {
+  .tech {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 36rem;
+  }
+}
+
+/* Phones: logos only (names stay available to screen readers and as tooltips) */
+@media (max-width: 480px) {
+  .tech { gap: 0.5rem; }
+  .tech li { padding: 0.55rem 0.25rem; }
+  .tech img { width: 2rem; height: 2rem; }
+  .tech li span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 .bitcoin-link {
   color: inherit;
 }
@@ -423,13 +522,20 @@ main {
   justify-content: center;
   min-height: var(--footer-h);
   padding: 0 0.75rem;
-  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  background: var(--paper);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
   font-size: 0.85rem;
   line-height: 1.2;
   text-align: center;
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .navbar,
+  .footer-wrapper {
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+  }
 }
 
 /* ==========================================================================
@@ -790,6 +896,10 @@ code {
   }
 
   #snackbar.show { animation: none; }
+
+  .dangler { animation: none; }
+
+  .tech li:hover { transform: none; }
 
   .card,
   .card:hover,
