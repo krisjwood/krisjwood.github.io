@@ -11,11 +11,11 @@
     <link rel="icon" type="image/x-icon" sizes="48x48" href="./favicon/favicon.ico?v=2">
     <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon/favicon.svg?v=2">
     <meta name="theme-color" content="#7c3aed">
-    <script src="theme.js?v=22"></script>
-    <link rel="stylesheet" href="style.css?v=22">
-    <link rel="stylesheet" href="eggs.css?v=22">
-    <script src="index.js?v=22" defer></script>
-    <script src="eggs.js?v=22" defer></script>
+    <script src="theme.js?v=24"></script>
+    <link rel="stylesheet" href="style.css?v=24">
+    <link rel="stylesheet" href="eggs.css?v=24">
+    <script src="index.js?v=24" defer></script>
+    <script src="eggs.js?v=24" defer></script>
     <script src="https://kit.fontawesome.com/2c80a5968b.js" crossorigin="anonymous" defer></script>
   </head>
   <body>
@@ -39,12 +39,80 @@
     </nav>
     <main class="page projects">
       <div class="container">
+        <p class="tag-legend"><span>Tech badges:</span>
+          <span class="tag tag-lang">Language</span>
+          <span class="tag tag-fw">Framework</span>
+          <span class="tag tag-db">Data</span>
+          <span class="tag tag-cloud">Cloud</span>
+          <span class="tag tag-product">Product</span>
+          <span class="tag tag-tool">Tooling</span>
+        </p>
         <article class="card">
           <h3>Secret project - coming soon!</h3>
           <div class="card-body">
             <img class="image-responsive" src="./images/question-mark.png" alt="A question mark" loading="lazy">
             <div class="card-content">
               <p>Cloud based service that offers customers a place to store private and sensitive files for a very specific purpose. Built with React, Typescript and AWS Services.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">TypeScript</li>
+                <li class="tag tag-fw" title="Framework">React</li>
+                <li class="tag tag-cloud" title="Cloud">AWS</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Afterword - letters for the people who matter</h3>
+          <div class="card-body">
+            <img class="image-responsive" src="./images/afterword.webp" alt="Afterword marketing site and app dashboard" loading="lazy" width="1440" height="810">
+            <div class="card-content">
+              <p>Write letters and keep files for the people who matter, passed on only if you stop checking in. A marketing site, a web app and an API.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">TypeScript</li>
+                <li class="tag tag-fw" title="Framework">React</li>
+                <li class="tag tag-fw" title="Framework">Vite</li>
+                <li class="tag tag-fw" title="Framework">NestJS</li>
+                <li class="tag tag-fw" title="Framework">Astro</li>
+                <li class="tag tag-db" title="Data">PostgreSQL</li>
+                <li class="tag tag-tool" title="Tooling">Docker</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Family Estate - family finance planner</h3>
+          <div class="card-body">
+            <img class="image-responsive" src="./images/family-estate.webp" alt="Family Estate overview dashboard showing demo data" loading="lazy" width="1440" height="810">
+            <div class="card-content">
+              <p>A private family finance dashboard for the home network: net worth, bills, budgets, subscriptions and a mortgage planner. Runs as a Home Assistant add-on. Screenshot shows demo data.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">TypeScript</li>
+                <li class="tag tag-fw" title="Framework">React</li>
+                <li class="tag tag-fw" title="Framework">Vite</li>
+                <li class="tag tag-fw" title="Framework">Fastify</li>
+                <li class="tag tag-db" title="Data">SQLite</li>
+                <li class="tag tag-product" title="Product">Home Assistant</li>
+                <li class="tag tag-product" title="Product">Akahu</li>
+                <li class="tag tag-tool" title="Tooling">Docker</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Garden Genius - garden planner</h3>
+          <div class="card-body">
+            <img class="image-responsive" src="./images/garden-genius.webp" alt="Garden Genius Today view showing the garden jobs due" loading="lazy" width="1440" height="810">
+            <div class="card-content">
+              <p>A calm place to look after the garden: plants, trees and beds, the zones they live in, the jobs due each month, and a photo diary. Runs as a Home Assistant add-on. Screenshot shows sample data.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">TypeScript</li>
+                <li class="tag tag-fw" title="Framework">React</li>
+                <li class="tag tag-fw" title="Framework">Vite</li>
+                <li class="tag tag-fw" title="Framework">Fastify</li>
+                <li class="tag tag-db" title="Data">SQLite</li>
+                <li class="tag tag-product" title="Product">Home Assistant</li>
+                <li class="tag tag-tool" title="Tooling">Docker</li>
+              </ul>
             </div>
           </div>
         </article>
@@ -57,6 +125,11 @@
             </div>
             <div class="card-content">
               <p>Consuming data generated from a medical device, this web app built in Python and Flask aggregates data into meaningful insights.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">Python</li>
+                <li class="tag tag-fw" title="Framework">Flask</li>
+                <li class="tag tag-product" title="Product">CGM data</li>
+              </ul>
               <div class="card-btn-wrapper">
                 <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://github.com/krisjwood/type-1-diabetes-dashboard"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
@@ -75,6 +148,12 @@
             <img class="image-responsive" src="./images/drivers-mate-nl-logo.png" alt="Driver's Mate screenshot" loading="lazy">
             <div class="card-content">
               <p>Proof of concept VueJS web app built in 24 hours. App allows a delivery driver to see all their jobs. Connects to a dummy API for driver and job data.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">JavaScript</li>
+                <li class="tag tag-fw" title="Framework">Vue.js</li>
+                <li class="tag tag-tool" title="Tooling">REST API</li>
+                <li class="tag tag-note" title="Note">24-hour build</li>
+              </ul>
               <div class="card-btn-wrapper">
                 <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://github.com/krisjwood/drivers-mate-vue"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
@@ -93,6 +172,14 @@
             <img class="image-responsive" src="./images/getFood-screenshot.png" alt="getFood screenshot" loading="lazy">
             <div class="card-content">
               <p>Final team project at DEV academy (full stack bootcamp). As it was my idea I assumed the Product Owner role as well as backend lead. This project was delivered in 5 days and we presented at graduation.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">JavaScript</li>
+                <li class="tag tag-lang" title="Language">SCSS</li>
+                <li class="tag tag-fw" title="Framework">React</li>
+                <li class="tag tag-fw" title="Framework">Express</li>
+                <li class="tag tag-db" title="Data">SQLite</li>
+                <li class="tag tag-cloud" title="Cloud">Heroku</li>
+              </ul>
               <div class="card-btn-wrapper">
                 <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://github.com/krisjwood/getFood-"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
@@ -108,6 +195,11 @@
             <img class="image-responsive" src="./images/my-notes-app-screenshot.jpg" alt="React Notes App screenshot" loading="lazy">
             <div class="card-content">
               <p>Simple note keeping app to get familiar with using React. Data is stored in local storage.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">JavaScript</li>
+                <li class="tag tag-fw" title="Framework">React</li>
+                <li class="tag tag-db" title="Data">Local storage</li>
+              </ul>
               <div class="card-btn-wrapper">
                 <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://github.com/krisjwood/react-notes-app"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
@@ -123,6 +215,14 @@
             <img class="image-responsive" src="./images/shopping-app.jpg" alt="AWS Shopping List app screenshot" loading="lazy">
             <div class="card-content">
               <p>Simple AWS shop app. Hosted in a S3 bucket and data stored in a RDS database. API Gateway and Lambda creating the connection.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">JavaScript</li>
+                <li class="tag tag-fw" title="Framework">React</li>
+                <li class="tag tag-cloud" title="Cloud">AWS Lambda</li>
+                <li class="tag tag-cloud" title="Cloud">API Gateway</li>
+                <li class="tag tag-cloud" title="Cloud">S3</li>
+                <li class="tag tag-db" title="Data">RDS</li>
+              </ul>
               <div class="card-btn-wrapper">
                 <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://github.com/krisjwood/aws-shopping-list"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
@@ -135,16 +235,18 @@
         <article class="card">
           <h3>Python TicTacToe</h3>
           <div class="card-body">
-            <div class="desktop">
-              <iframe width="400" height="300" src="https://replit.com/@Cainekjayw/Tic-Tac-Toe?v=1&amp;embed=true&amp;lite=true" title="Python TicTacToe on Replit" loading="lazy"></iframe>
-            </div>
+            <img class="image-responsive" src="./images/python-tic-tac-toe.svg" alt="Python code for a terminal Tic Tac Toe game" loading="lazy" width="640" height="360">
             <div class="card-content">
               <p>Learning the basics of Python in the terminal.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">Python</li>
+                <li class="tag tag-tool" title="Tooling">Terminal</li>
+              </ul>
               <div class="card-btn-wrapper">
                 <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://github.com/krisjwood/tic-tac-toe"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
                 </div>
-                <div class="card-btns mobile">
+                <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://replit.com/@Cainekjayw/Tic-Tac-Toe"><button type="button"><i class="fa-solid fa-play" aria-hidden="true"></i>demo</button></a>
                 </div>
               </div>
@@ -155,16 +257,18 @@
         <article class="card">
           <h3>Python Rock Paper Scissors</h3>
           <div class="card-body">
-            <div class="desktop">
-              <iframe width="400" height="300" src="https://replit.com/@Cainekjayw/Rock-Paper-Scissors?v=1&amp;embed=true&amp;lite=true" title="Python Rock Paper Scissors on Replit" loading="lazy"></iframe>
-            </div>
+            <img class="image-responsive" src="./images/python-rock-paper-scissors.svg" alt="Python code for a terminal Rock Paper Scissors game" loading="lazy" width="640" height="360">
             <div class="card-content">
               <p>Learning the basics of Python in the terminal.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li class="tag tag-lang" title="Language">Python</li>
+                <li class="tag tag-tool" title="Tooling">Terminal</li>
+              </ul>
               <div class="card-btn-wrapper">
                 <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://github.com/krisjwood/rock_paper_scissors"><button type="button"><i class="fa-solid fa-code" aria-hidden="true"></i>code</button></a>
                 </div>
-                <div class="card-btns mobile">
+                <div class="card-btns">
                   <a target="_blank" rel="noopener" href="https://replit.com/@Cainekjayw/Rock-Paper-Scissors"><button type="button"><i class="fa-solid fa-play" aria-hidden="true"></i>demo</button></a>
                 </div>
               </div>

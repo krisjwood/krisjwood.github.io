@@ -637,6 +637,7 @@ main {
 .image-responsive {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
   background: var(--media-bg);
@@ -666,6 +667,50 @@ main {
 
 .card-btns i {
   padding-right: 6px;
+}
+
+/* Tech badges: colour shows the kind (language, framework, data, cloud, product, tooling) */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.tag-lang    { --tag-bg: #ede9fe; --tag-fg: #5b21b6; }
+.tag-fw      { --tag-bg: #dbeafe; --tag-fg: #1e40af; }
+.tag-db      { --tag-bg: #dcfce7; --tag-fg: #166534; }
+.tag-cloud   { --tag-bg: #ffedd5; --tag-fg: #9a3412; }
+.tag-product { --tag-bg: #fce7f3; --tag-fg: #9d174d; }
+.tag-tool    { --tag-bg: #e5e7eb; --tag-fg: #374151; }
+.tag-note    { --tag-bg: #fef9c3; --tag-fg: #854d0e; }
+
+.tag-legend {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tag-legend > span:first-child {
+  margin-right: 0.25rem;
 }
 
 /* ==========================================================================
